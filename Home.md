@@ -45,3 +45,39 @@ Each camera has a unique function and perspective, and they are named as follows
 [`https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&camera=fhaz&api_key=DEMO_KEY`](https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&camera=fhaz&api_key=DEMO_KEY)
 
 [`https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&page=2&api_key=DEMO_KEY`](https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&page=2&api_key=DEMO_KEY)
+
+
+
+
+### Mission Manifest
+
+A mission manifest is available for each Rover at /manifests/rover_name. This manifest will list details of the Rover's mission to help narrow down photo queries to the API. The information in the manifest includes:
+
+| **Key**          | **Description**                                         |
+|--------------|-----------------------------------------------------|
+| name         | Name of the Rover                                   |
+| landing_date | The Rover's landing date on Mars                    |
+| launch_date  | The Rover's launch date from Earth                  |
+| status       | The Rover's mission status                          |
+| max_sol      | The most recent Martian sol from which photos exist |
+| max_date     | The most recent Earth date from which photos exist  |
+| total_photos | Number of photos taken by that Rover                |
+
+
+
+It also includes a list of objects under the "photos" key which are grouped by sol, and each of which contains:
+
+
+| **Key**      | **Description**                                              |
+|--------------|--------------------------------------------------------------|
+| sol          | Martian sol of the Rover's mission                           |
+| total_photos | Number of photos taken by that Rover on that sol             |
+| cameras      | Cameras for which there are photos by that Rover on that sol |
+
+
+
+An example entry from a sol at /manifests/Curiosity might look like:
+
+`{sol: 0, total_photos: 3702, cameras: [ "CHEMCAM", "FHAZ", "MARDI", "RHAZ"]}`
+
+This would tell you that this rover, on sol 0, took 3702 photos, and those are from among the CHEMCAM, FHAZ, MARDI, and RHAZ cameras.
